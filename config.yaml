@@ -1,0 +1,53 @@
+# default.yaml
+# PID Flow Matching configuration
+# - target: variables to generate (x1)
+# - watcher: conditioning variables (c)
+# - net: MLP / training hyperparameters
+
+dataset:
+  data_file: "/eos/lhcb/user/e/efranzos/PIDCALIB2_cleaned/2024_WithUT_block1_v2-MagUp-K.root"
+  tree: "DstToD0Pi_D0ToKPi/DecayTree"
+  sweights: true
+  samples: 1000000
+  ordering_vars:
+    - "Dst_M - D_M"
+    - "D_M"
+
+features:
+  target:
+    - "K_PID_K"
+    - "K_PID_P"
+    - "K_PID_E"
+    - "K_PID_MU"
+  watcher:
+    # - "K_GHOSTPROB"
+    # - "K_NVPHITS"
+    - "K_TCHI2DOF"
+    # - "K_BPVIP"
+    # - "K_BPVIPCHI2"
+    - "K_BPVX"
+    - "K_BPVY"
+    - "K_BPVZ"
+    - "K_P"
+    - "K_PX"
+    - "K_PY"
+    # - "nPVs"
+    - "nRich1Hits"
+    - "nRich2Hits"
+    - "eCalTot"
+    - "hCalTot"
+
+net:
+  hidden_dim: 256
+  vmax: 5.0
+
+train:
+  epochs: 10000
+  bsize: 1024
+  lr: 1e-3
+  save_path: "flow"
+
+validate:
+  validate_only: false
+  enable: True
+  mode: "monitoring"   # monitoring | p_pt | p_eta | all
