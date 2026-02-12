@@ -42,13 +42,6 @@ pip install --user flow_matching
 pip install --user pidcalib2
 ```
 
-If you are using this repo as a package (recommended):
-
-```bash
-cd /path/to/flow_matching_pid/repo
-pip install -e . --user
-```
-
 > If SWAN uses a read-only base env, `--user` is typically required.
 
 ---
@@ -107,7 +100,7 @@ validate:
 Run from the repo root:
 
 ```bash
-python -m pid_flow.train \
+python train.py \
   --config config.yaml \
   --epochs 200000 \
   --bsize 1024 \
@@ -130,7 +123,7 @@ Notes:
 If you already have a trained model:
 
 ```bash
-python -m pid_flow.train \
+python train.py \
   --config config.yaml \
   --validate-only \
   --model-path test \
